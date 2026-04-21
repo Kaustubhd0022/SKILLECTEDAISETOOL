@@ -17,7 +17,9 @@ const state = {
         "Full Stack Development (with AI)": 75000,
         "Data Analytics (with AI)": 80000,
         "Business Analyst (with AI)": 75000,
+        "Data Science with AI/ML": 80000,
         "Digital Marketing": 40000,
+        "DevOps & Cloud Engineering with AI": 120000,
         "Embedded Systems (with AI)": 100000,
         "Cybersecurity (with AI)": 150000
     },
