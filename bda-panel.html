@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDA Operator Panel | ASE</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        body { background: var(--dark); color: var(--white); padding-top: 5rem; }
+        .branding-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+        .brand-logo {
+            height: 42px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+        .brand-divider {
+            width: 1px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .brand-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            color: var(--white);
+            line-height: 1;
+        }
+        .brand-tagline {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+        .header-accent {
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+        .dashboard { display: grid; grid-template-columns: 450px 1fr; height: calc(100vh - 5rem); overflow: hidden; position: relative; }
+        .controls-panel { 
+            padding: 2rem; 
+            overflow-y: auto; 
+            background: rgba(15, 23, 42, 0.8); 
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border); 
+            z-index: 20;
+        }
+        .preview-panel { background: #0f172a; padding: 2.5rem; display: flex; flex-direction: column; position: relative; }
+        .preview-frame { 
+            flex: 1; 
+            background: var(--dark); 
+            border-radius: var(--radius-xl); 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8); 
+            border: 1px solid var(--glass-border); 
+            width: 100%; 
+            max-width: 520px; 
+            margin: 0 auto; 
+        }
+        
+        .panel-card { 
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid var(--glass-border); 
+            border-radius: var(--radius-lg); 
+            padding: 1.5rem; 
+            margin-bottom: 2rem; 
+        }
+        .panel-title { 
+            font-size: 0.75rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            margin-bottom: 1.25rem; 
+            border-bottom: 1px solid var(--glass-border); 
+            padding-bottom: 0.75rem; 
+            letter-spacing: 0.1em;
+        }
+        
+        .login-overlay { position: fixed; inset: 0; background: var(--dark); display: flex; align-items: center; justify-content: center; z-index: 100; }
+        
+        .slider-group { margin-bottom: 1rem; }
+        .slider-label { display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .slider-input { width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none; -webkit-appearance: none; }
+        .slider-input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); cursor: pointer; border: 4px solid var(--white); box-shadow: 0 0 15px var(--primary-glow); }
+        
+        .script-item { border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 0.75rem; overflow: hidden; background: rgba(255,255,255,0.02); }
+        .script-header { padding: 1rem; cursor: pointer; font-weight: 700; font-size: 0.875rem; display: flex; justify-content: space-between; color: rgba(255,255,255,0.8); }
+        .script-content { padding: 1rem; background: rgba(0,0,0,0.2); border-top: 1px solid var(--glass-border); font-size: 0.875rem; color: rgba(255,255,255,0.6); display: none; line-height: 1.6; }
+        .script-item.open .script-content { display: block; }
+        
+        @media (max-width: 1024px) {
+            .dashboard { grid-template-columns: 1fr; overflow-y: auto; height: auto; }
+            .preview-panel { height: 600px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Branding Header -->
+    <header class="branding-header">
+        <div class="header-content">
+            <img src="https://d502jbuhuh9wk.cloudfront.net/logos/668169f948a489475f4b4ca5.png" alt="Skillected Logo" class="brand-logo">
+            <div class="brand-divider"></div>
+            <div class="brand-info">
+                <span class="brand-name">SKILLECTED</span>
+                <span class="brand-tagline">Operator Dashboard</span>
+            </div>
+        </div>
+        <div class="header-accent"></div>
+    </header>
+
+    <!-- Login Overlay -->
+    <div id="login-screen" class="login-overlay">
+        <div class="card" style="width: 100%; max-width: 400px;">
+            <h2 class="mb-6 text-center">BDA Operator Access</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Access Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login to Panel</button>
+                <p id="login-error" class="text-center text-sm mt-4" style="color: var(--danger); display: none;">Invalid password. Try again.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Left Panel: Controls -->
+        <aside class="controls-panel">
+            <h1 class="mb-6" style="font-size: 1.5rem;">ASE Operator</h1>
+            
+            <!-- Session Info -->
+            <div class="panel-card">
+                <div class="panel-title">Session Info</div>
+                <div id="session-info">
+                    <p class="text-muted text-sm">No active student session detected.</p>
+                    <p class="text-xs mt-2">Waiting for student to submit Form 1...</p>
+                </div>
+            </div>
+
+            <!-- Override Controls -->
+            <div class="panel-card">
+                <div class="panel-title">Override Controls</div>
+                
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Extra Discount (%)</span>
+                        <span id="val-discount" style="color: var(--primary);">0%</span>
+                    </div>
+                    <input type="range" id="slider-discount" min="0" max="20" step="1" value="0" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Evaluation Score</span>
+                        <span id="val-score" style="color: var(--primary);">78</span>
+                    </div>
+                    <input type="range" id="slider-score" min="50" max="95" step="1" value="78" class="slider-input">
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Seats Remaining</span>
+                        <span id="val-seats" style="color: var(--danger);">3</span>
+                    </div>
+                    <input type="range" id="slider-seats" min="1" max="10" step="1" value="3" class="slider-input">
+                </div>
+
+                <button id="btn-add-time" class="btn btn-ghost btn-full mt-4" style="border: 1px solid #e2e8f0; font-size: 0.875rem;">+ Add 5 Minutes to Timer</button>
+            </div>
+
+            <!-- Quick Scripts -->
+            <div class="panel-card">
+                <div class="panel-title">Quick Scripts (Objections)</div>
+                <div class="script-item">
+                    <div class="script-header" onclick="this.parentElement.classList.toggle('open')">"Too expensive" <span>+</span></div>
+                    <div class="script-content">
+                        "I understand. However, the ₹[final] today is the lowest price for this cohort. If you wait, the standard fee is ₹60,000. This scholarship is effectively an investment of less than ₹2,000/month on EMI."
+                    </div>
+                </div>
+                <div class="script-item">
+                    <div class="script-header" onclick="this.parentElement.classList.toggle('open')">"Need to ask parents" <span>+</span></div>
+                    <div class="script-content">
+                        "Totally fair. That's why we have the ₹500 token. It's 100% refundable. It just locks the 65% scholarship for 48 hours so you can discuss it without losing the slot. If they say no, I'll refund it instantly."
+                    </div>
+                </div>
+                <div class="script-item">
+                    <div class="script-header" onclick="this.parentElement.classList.toggle('open')">"Will think about it" <span>+</span></div>
+                    <div class="script-content">
+                        "Sure! Just note that the AI has matched your profile to the last 3 seats. The timer is for real-time allocation. Once it expires, the subsidy resets to the base 50%."
+                    </div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Card -->
+            <div class="panel-card">
+                <div class="panel-title">WhatsApp Follow-up</div>
+                <textarea id="wa-template" class="form-control text-sm mb-4" rows="4" readonly></textarea>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+                    <button id="btn-copy-wa" class="btn btn-ghost" style="padding: 0.5rem; font-size: 0.75rem; border: 1px solid #e2e8f0;">Copy Message</button>
+                    <button id="btn-send-wa" class="btn btn-success" style="padding: 0.5rem; font-size: 0.75rem;">Send on WhatsApp</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel: Preview -->
+        <main class="preview-panel">
+            <div class="flex justify-between items-center mb-4">
+                <h3 style="color: white; font-size: 1rem;">Live Student Preview</h3>
+                <div id="connection-status" class="flex items-center gap-2 text-xs font-bold" style="color: #4ade80;">
+                    <span style="width: 8px; height: 8px; background: #4ade80; border-radius: 50%;"></span> SYNC ACTIVE
+                </div>
+            </div>
+            <iframe id="preview-frame" src="./index.html" class="preview-frame"></iframe>
+        </main>
+    </div>
+
+    <script type="module" src="./bda.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap');
+
+/* Clash Display Fallback or CDN */
+@font-face {
+    font-family: 'Clash Display';
+    src: url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+}
+
+:root {
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.4);
+    --dark: #020617;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --white: #ffffff;
+    
+    --glass: rgba(2, 6, 23, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Clash Display', sans-serif;
+    
+    --radius-xl: 2rem;
+    --transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--dark);
+    color: var(--white);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Cinematic Background */
+.bg-mesh {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('./assets/bg_cinematic.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    filter: brightness(0.8) contrast(1.1);
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(2, 6, 23, 0.3) 0%, rgba(2, 6, 23, 0.95) 100%);
+    z-index: -1;
+}
+
+/* Animated CSS Blobs for Shimmer */
+.blob {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.blob-1 { top: -200px; left: -200px; animation: floatBlob 25s infinite alternate; }
+.blob-2 { bottom: -200px; right: -200px; animation: floatBlob 30s infinite alternate-reverse; }
+
+@keyframes floatBlob {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(150px, 150px) scale(1.3); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+    padding: 3.5rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-8px);
+}
+
+/* Typography Enhancements */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--white);
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.text-muted { color: rgba(255, 255, 255, 0.6); }
+
+/* Premium Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 2.5rem;
+    border-radius: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: var(--white);
+    box-shadow: 0 10px 30px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 15px 40px var(--primary-glow), 0 0 60px rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg);
+    transition: 0.8s;
+    pointer-events: none;
+}
+
+.btn-primary:hover::after {
+    left: 120%;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: var(--white);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+}
+
+.btn-full { width: 100%; }
+
+/* Form Elements */
+.form-control {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.25rem;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.5);
+    border-color: var(--primary);
+}
+
+/* Progress Bar */
+.progress-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 4rem;
+}
+
+.progress-dot {
+    width: 60px;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    transition: var(--transition);
+}
+
+.progress-dot.active {
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+}
+
+.progress-dot.completed {
+    background: var(--success);
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+.glow {
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.glow-extreme {
+    box-shadow: 0 0 40px var(--primary-glow), 0 0 80px rgba(59, 130, 246, 0.3);
+    animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 30px var(--primary-glow), 0 0 60px rgba(59, 130, 246, 0.2); }
+    to { box-shadow: 0 0 50px var(--primary-glow), 0 0 100px rgba(59, 130, 246, 0.4); }
+}
+
+/* Glass Input Feel */
+.form-control::placeholder {
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}

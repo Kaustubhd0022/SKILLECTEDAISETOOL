@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scholarship Engine (ASE) | Student Profile</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- Lottie Player -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+    <div class="bg-overlay"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div id="app" class="container">
+        <!-- Branding Header -->
+        <header class="branding-header">
+            <div class="header-content">
+                <img src="https://d502jbuhuh9wk.cloudfront.net/logos/668169f948a489475f4b4ca5.png" alt="Skillected Logo" class="brand-logo">
+                <div class="brand-divider"></div>
+                <div class="brand-info">
+                    <span class="brand-name">SKILLECTED</span>
+                    <span class="brand-tagline">ASE Evaluation Engine</span>
+                </div>
+            </div>
+            <div class="header-accent"></div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progress-bar">
+            <!-- 8 dots will be rendered here -->
+            <div class="progress-dot" data-step="1"></div>
+            <div class="progress-dot" data-step="2"></div>
+            <div class="progress-dot" data-step="3"></div>
+            <div class="progress-dot" data-step="4"></div>
+            <div class="progress-dot" data-step="5"></div>
+            <div class="progress-dot" data-step="6"></div>
+            <div class="progress-dot" data-step="7"></div>
+            <div class="progress-dot" data-step="8"></div>
+        </div>
+
+        <!-- Screens Container -->
+        <div id="screen-container">
+            <!-- Screen 1: Input Form -->
+            <div id="screen-1" class="screen fade-in" style="display: none;">
+                <div class="card mx-auto" style="max-width: 500px; padding: 2.5rem;">
+                    <h2 class="text-center mb-8" style="font-size: 2.25rem;">Student Evaluation</h2>
+                    <form id="form-step-1">
+                        <div class="form-group mb-6">
+                            <label class="form-label" style="font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.6; text-transform: uppercase; font-weight: 800;">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group mb-6">
+                            <label class="form-label" style="font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.6; text-transform: uppercase; font-weight: 800;">WhatsApp Number</label>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <div style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 0.75rem; border-radius: 1rem; display: flex; align-items: center; gap: 8px; height: 54px;">
+                                    <span>📱</span>
+                                    <span style="font-weight: 700;">+91</span>
+                                </div>
+                                <input type="tel" id="whatsapp" class="form-control" placeholder="10-digit number" pattern="[0-9]{10}" required style="height: 54px;">
+                            </div>
+                        </div>
+                        <div class="form-group mb-6">
+                            <label class="form-label" style="font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.6; text-transform: uppercase; font-weight: 800;">Select Course</label>
+                            <select id="course" class="form-control" required style="height: 54px;">
+                                <option value="">Select a course</option>
+                                <option value="Full Stack Development (with AI)">Full Stack Development (with AI)</option>
+                                <option value="Data Analytics (with AI)">Data Analytics (with AI)</option>
+                                <option value="Business Analyst (with AI)">Business Analyst (with AI)</option>
+                                <option value="Digital Marketing">Digital Marketing</option>
+                                <option value="Embedded Systems (with AI)">Embedded Systems (with AI)</option>
+                                <option value="Cybersecurity (with AI)">Cybersecurity (with AI)</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-8">
+                            <label class="form-label" style="font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.6; text-transform: uppercase; font-weight: 800;">Career Goal</label>
+                            <div class="goal-options" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                                <div class="goal-card" data-goal="Get a Job">
+                                    <div class="goal-icon">🎯</div>
+                                    <div class="goal-text">Get a Job</div>
+                                </div>
+                                <div class="goal-card" data-goal="Career Switch">
+                                    <div class="goal-icon">🔄</div>
+                                    <div class="goal-text">Career Switch</div>
+                                </div>
+                                <div class="goal-card" data-goal="Salary Hike">
+                                    <div class="goal-icon">📈</div>
+                                    <div class="goal-text">Salary Hike</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-6">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="consent" required>
+                                <span class="text-sm">I consent to receive updates on WhatsApp</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Start AI Evaluation →</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Other screens will be defined in main.js or here as templates -->
+            <div id="screen-2" class="screen fade-in" style="display: none;"></div>
+            <div id="screen-3" class="screen fade-in" style="display: none;"></div>
+            <div id="screen-4" class="screen fade-in" style="display: none;"></div>
+            <div id="screen-5" class="screen fade-in" style="display: none;"></div>
+            <div id="screen-6" class="screen fade-in" style="display: none;"></div>
+            <div id="screen-7" class="screen fade-in" style="display: none;"></div>
+            <div id="screen-8" class="screen fade-in" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+    
+    <style>
+        .branding-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.25rem 2rem;
+            background: rgba(2, 6, 23, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            filter: brightness(0) invert(1) drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+        }
+        .brand-divider {
+            width: 1px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .brand-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.3em;
+            color: var(--white);
+            line-height: 1;
+        }
+        .brand-tagline {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+        .header-accent {
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .container { padding-top: 8rem !important; }
+
+        .goal-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .goal-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        .goal-card.selected {
+            border-color: var(--primary);
+            background-color: rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+        .goal-icon { font-size: 2.25rem; margin-bottom: 0.75rem; display: block; }
+        .goal-text { font-size: 0.825rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.125em; color: rgba(255,255,255,0.7); }
+        .goal-card.selected .goal-text { color: var(--white); }
+        
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2.25rem; }
+        .mb-10 { margin-bottom: 2.75rem; }
+        
+        .uppercase { text-transform: uppercase; }
+        .tracking-widest { letter-spacing: 0.25em; }
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .font-bold { font-weight: 700; }
+        
+        h2 { font-size: 2.75rem; font-family: var(--font-heading); color: var(--white); margin-bottom: 1rem; line-height: 1.2; }
+        .text-muted { color: rgba(255,255,255,0.6); }
+    </style>
+</body>
+</html>
